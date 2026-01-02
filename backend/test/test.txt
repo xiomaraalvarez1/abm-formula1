@@ -1,0 +1,4 @@
+Los tests unitarios son una técnica de prueba de software en la que las unidades individuales de código, 
+como funciones o métodos, se prueban de manera aislada para asegurarse de que funcionan correctamente. 
+En el contexto de una API, esto generalmente significa probar cada endpoint para asegurarse de que devuelve 
+los resultados esperados en diferentes escenarios.

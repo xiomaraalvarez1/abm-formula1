@@ -1,0 +1,106 @@
+.cuerpo{
+    display: flex;
+    justify-content: center;
+    text-align: left;
+    height: 100%;
+}
+.contenedor{
+    width: 75%;
+    background-color: rgba(248, 249, 250, 0.7);
+}
+.filtro{
+    width: 80%;
+    margin: 15px;
+}
+.botonFiltro{
+    margin-top: 10px;
+}
+.contenedorFiltro{
+    display: flex;
+    justify-content: center;
+}
+.tituloRegistrar{
+    background-image: url('../../../public/imgBotones/banderaCarrera.png');
+    padding-top: 17px;
+    padding-bottom: 14px;
+    background-repeat: repeat;
+    background-size: 30%;
+}
+.card{
+    padding-top: 0px !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+}
+.tituloR{
+    background-color: rgba(41, 40, 40, 0.902);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, serif
+}
+.formulario{
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+}
+.basura{
+    margin-left: 10px;
+}
+.tooltip-custom {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-custom .tooltip-text {
+    visibility: hidden;
+    width: 60px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%; /* Posición del tooltip encima del botón */
+    left: 50%;
+    margin-left: -30px;
+    opacity: 0;
+    transition: opacity 0.3s;
+ }
+
+.tooltip-custom .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: black transparent transparent transparent;
+}
+
+.tooltip-custom:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+.botonesMB{
+    display: flex;
+    flex-direction: row;
+}
+.botonActualizar{
+    margin-top: 17px;
+}
+.formMod{
+    padding-bottom: 20px;
+}
+.campoM{
+    padding-top: 9px;
+}
+.botonesRegistrar{
+    width: 80%;
+    margin-top: 2%;
+}
+.contenedorBotonesRegistrar{
+    display: flex;
+    justify-content: center;
+}
+.botonesRV{
+    padding-top: 3%;
+}

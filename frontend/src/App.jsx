@@ -1,0 +1,57 @@
+import './App.css';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { ConsultaGranPremios } from "./components/granPremio/granPremioTable";
+import { RegistroGranPremios } from "./components/granPremio/registro";
+import { ActualizarGranPremio} from "./components/granPremio/actualizar";
+import { Botones } from "./components/Botones/botones";
+import { ConsultaCircuito} from "./components/circuito/circuitoTable";
+import { ActualizarCircuito } from "./components/circuito/actualizarCircuito";
+import { Registrocircuitos} from "./components/circuito/registroCircuito";
+import { ConsultaEquipo } from './components/equipo/equipoTable';
+import { ActualizarEquipo } from './components/equipo/actualizarEquipo';
+import { RegistroEquipo } from './components/equipo/registroEquipo';
+import { ConsultaAutomoviles } from './components/automovil/automovilTable';
+import { RegistroAutomovil } from './components/automovil/registroAutomovil';
+import { ActualizarAutomovil } from './components/automovil/actualizarAutomovil';
+import { ConsultaTemporada } from './components/temporada/temporadaTable';
+import { RegistroTemporada } from './components/temporada/registroTemporada';
+import { ActualizarTemporada } from './components/temporada/actualizarTemporada';
+import './App.css';
+
+//Modificar las rutas 
+function App() {
+  return (
+    <> 
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Botones/>} />
+
+          <Route path="/granPremio" element={<ConsultaGranPremios />} />
+          <Route path='/granPremio/crear' element={<RegistroGranPremios/>}/>
+          <Route path='/granPremio/editar' element={<ActualizarGranPremio/>}/>
+
+          <Route path='/circuito' element={<ConsultaCircuito/>}/>
+          <Route path='/circuito/editar' element={<ActualizarCircuito/>}/>
+          <Route path='/circuito/crear' element={<Registrocircuitos/>}/>
+
+          <Route path='/equipo' element={<ConsultaEquipo/>}/>
+          <Route path='/equipo/editar' element={<ActualizarEquipo/>}/>
+          <Route path='/equipo/crear' element={<RegistroEquipo/>}/>
+
+          <Route path='/automoviles' element={<ConsultaAutomoviles/>}/>
+          <Route path='/automoviles/editar' element={<ActualizarAutomovil/>}/>
+          <Route path='/automoviles/crear' element={<RegistroAutomovil/>}/>
+
+          <Route path='/temporadas' element={<ConsultaTemporada/>}/>
+          <Route path='/temporadas/editar' element={<ActualizarTemporada/>}/>
+          <Route path='/temporadas/crear' element={<RegistroTemporada/>}/>
+
+
+
+        </Routes>
+      </BrowserRouter>
+    </>
+  )
+}
+
+export default App;
