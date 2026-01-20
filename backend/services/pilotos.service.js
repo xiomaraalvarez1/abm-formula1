@@ -49,15 +49,7 @@ export async function crearPiloto(data) {
     return Piloto.create(data);
 }
 
-//PUT 
-export async function actualizarPiloto(id, data) {
-    try{
-        return Piloto.update(data, { where: { idPiloto: id } });
-    }
-    catch(error){
-        console.log('ERROR AL ACTUALIZAR LA TABLA PILOTO')
-    }
-}
+
 
 //DELETE 
 export async function eliminarPiloto(id) {
@@ -78,7 +70,7 @@ export async function eliminarPiloto(id) {
             throw new Error("Cannot delete barrio with associated resultadosTemporada")
         }
         
-        // Eliminar el Gran Premio
+        // Eliminar el Piloto
         const result = await Piloto.destroy({ where: { idPiloto: id } });
         
         // Retornar el resultado de la operación de eliminación
@@ -89,4 +81,25 @@ export async function eliminarPiloto(id) {
         throw error; // Puedes lanzar el error o retornar un objeto de error personalizado
     }
 }
+
+// PUT
+export async function actualizarPiloto(id, data) {
+  try {
+    return await Piloto.update(
+      {
+        nombre: data.nombre,
+        apellido: data.apellido,
+        nacionalidad: data.nacionalidad,
+        fechaNacimiento: data.fechaNacimiento
+      },
+      {
+        where: { idPiloto: id }
+      }
+    );
+  } catch (error) {
+    console.error("Error en la BD al actualizar piloto:", error);
+    throw error;
+  }
+}
+
 

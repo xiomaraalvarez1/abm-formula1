@@ -1,15 +1,15 @@
 import axios from 'axios'
 
 //GET 
-const getPilotos = () => {
-    try{
-        const resp = axios.get(`http://localhost:3001/pilotos`)
-        return resp.data 
-    }
-    catch(error){
-        console.log('Se produjo un error en el GET piloto')
-    }
+const getPilotos = async () => {
+  try {
+    const resp = await axios.get("http://localhost:3001/pilotos");
+    return resp.data;
+  } catch (error) {
+    console.log("Se produjo un error en el GET piloto", error);
+  }
 };
+
 
 //GET POR FILTRO 
 const getPilotosFiltrados = async (filtro) => {
@@ -38,6 +38,24 @@ const postPilotos = async (reg) => {
   };
 
 //ACTUALIZAR
+const putPilotos = async (piloto) => {
+  try {
+    const response = await axios.put(
+      `http://localhost:3001/pilotos/${piloto.idPiloto}`, piloto, 
+      {
+        nombre: piloto.nombre,
+        apellido: piloto.apellido,
+        nacionalidad: piloto.nacionalidad,
+        fechaNacimiento: piloto.fechaNacimiento
+      }
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error al actualizar piloto:", error);
+    throw error;
+  }
+};
+
 // const putPilotos = async (piloto) => {
 //     try{
 //         console.log(piloto); // CAMBIARLO SEGUN EL NOMBRE QUE COLOQUEMOS CUANDO HAGAMOS EL COMPONENTE
@@ -52,12 +70,12 @@ const postPilotos = async (reg) => {
 //DELETE 
 const deletePilotos = async (idPiloto) => {
     try{
-        const resp = await axios.get(`http://localhost:3001/pilotos${idPiloto}`)
+        const resp = await axios.get(`http://localhost:3001/pilotos/${idPiloto}`)
         if (resp){
-        await axios.delete(`http://localhost:3001/pilotos${idPiloto}`)}
+        await axios.delete(`http://localhost:3001/pilotos/${idPiloto}`)}
     }
     catch(error){
-        console.log('ERROR AL ELIMINAR LOS DATOS DEL piloto')
+        console.log('ERROR AL ELIMINAR LOS DATOS DEL PILOTO')
     }
   };
 
@@ -68,5 +86,4 @@ const getPilotoslById = async (idPilotos) => {
 };
 
 export default {getPilotos, getPilotosFiltrados,postPilotos, 
-  //putPilotos,  
-  deletePilotos, getPilotoslById }
+  putPilotos, deletePilotos, getPilotoslById }

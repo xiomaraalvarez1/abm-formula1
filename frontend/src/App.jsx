@@ -16,6 +16,10 @@ import { ActualizarAutomovil } from './components/automovil/actualizarAutomovil'
 import { ConsultaTemporada } from './components/temporada/temporadaTable';
 import { RegistroTemporada } from './components/temporada/registroTemporada';
 import { ActualizarTemporada } from './components/temporada/actualizarTemporada';
+import { ConsultaPiloto } from './components/piloto/piloto.jsx';
+import { ActualizarPiloto } from './components/piloto/actualizarPiloto.jsx';
+import { RegistroPiloto } from './components/piloto/registroPiloto.jsx';
+
 import './App.css';
 
 //Modificar las rutas 
@@ -46,6 +50,9 @@ function App() {
           <Route path='/temporadas/editar' element={<ActualizarTemporada/>}/>
           <Route path='/temporadas/crear' element={<RegistroTemporada/>}/>
 
+          <Route path='/piloto' element={<ConsultaPiloto/>}/>
+          <Route path='/piloto/editar' element={<ActualizarPiloto/>}/>
+          <Route path='/piloto/crear' element={<RegistroPiloto/>}/>
 
 
         </Routes>
