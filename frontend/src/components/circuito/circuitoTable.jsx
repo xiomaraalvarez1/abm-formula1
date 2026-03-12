@@ -56,8 +56,9 @@ export const ConsultaCircuito = () => {
         <div className='cuerpo'>
             <div className='contenedor'>
             <div className='contenedorFiltro'>
+                
             <form onSubmit={handleSubmit(filterSubmit)} className="mb-3 filtro">
-                <div className="form-group">
+                <div className="form-group">  
                     <label className="form-label">Filtro:</label>
                     <input type="text" className="form-control" {...register('filtro', {
                         required: "Filtar por Nombre", 
@@ -67,9 +68,20 @@ export const ConsultaCircuito = () => {
                     })} />
                     {errors.filtro && <span className="text-danger">{errors.filtro.message}</span>}
                 </div>
-                <button type="submit" className="btn btn-secondary botonFiltro">
+                <div className="d-flex justify-content-between">
+                    <button type="submit" className="btn btn-secondary me-3 botonFiltro">
                     Filtrar
-                </button>
+                    </button>
+
+                    <button
+                    className="btn btn-danger"
+                    onClick={() => navigate("/circuito/crear")}
+                    >
+                    Nuevo Registro
+                    </button>
+                </div>
+
+            
             </form>
             </div>
             <div className="m-3">

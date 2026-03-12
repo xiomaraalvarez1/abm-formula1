@@ -1,14 +1,14 @@
 import axios from 'axios'
 
 //GET 
-const getContratos = () => {
-    try{
-        const resp = axios.get(`http://localhost:3001/contratos`)
-        return resp.data 
-    }
-    catch(error){
-        console.log('Se produjo un error en el GET contrato')
-    }
+const getContratos = async () => {
+  try {
+    const resp = await axios.get("http://localhost:3001/contratos");
+    return resp.data;
+  } catch (error) {
+    console.error("Se produjo un error en el GET contrato", error);
+    return []; // 🔑 evita undefined
+  }
 };
 
 //GET POR FILTRO: por id 
@@ -43,6 +43,22 @@ const postcontrato = async (reg) => {
     }
   };
 
+  // ====================
+// PUT - Actualizar Contrato
+// ====================
+const putContrato = async (contrato) => {
+  try {
+    // contrato debe tener: idContrato, idPiloto, idEquipo, fechaInicio, fechaFin
+    const response = await axios.put(
+      `http://localhost:3001/contratos/${contrato.idContrato}`,
+      contrato
+    );
+    return response.data; // Devuelve el contrato actualizado
+  } catch (error) {
+    console.error("Error al actualizar contrato:", error);
+    throw error; // Lanza el error para manejarlo en el componente
+  }
+};
 //ACTUALIZAR
 // const putContratos = async (contrato) => {
 //     try{
@@ -57,18 +73,16 @@ const postcontrato = async (reg) => {
 
 //DELETE 
 const deleteContrato = async (idContrato) => {
-    try{
-        const resp = await axios.get(`http://localhost:3001/contrato/${idContrato}`)
-        if (resp){
-        await axios.delete(`http://localhost:3001/contratos/${idContrato}`)}
-    }
-    catch(error){
-        console.log('ERROR AL ELIMINAR LOS DATOS DEL CONTRATOS')
-    }
-  };
+  try {
+    await axios.delete(`http://localhost:3001/contratos/${idContrato}`);
+  } catch (error) {
+    console.error("ERROR AL ELIMINAR CONTRATO", error);
+  }
+};
+
   
 
 
 export default {getContratos, getContratoFiltrados, postcontrato, 
-  // putContratos, 
+   putContrato, 
   deleteContrato, getContratolById}
