@@ -68,9 +68,18 @@ export const ConsultaEquipo = () => {
                     })} />
                     {errors.filtro && <span className="text-danger">{errors.filtro.message}</span>}
                 </div>
-                <button type="submit" className="btn btn-secondary botonFiltro">
+                <div className="d-flex justify-content-between">
+                    <button type="submit" className="btn btn-secondary me-3 botonFiltro">
                     Filtrar
-                </button>
+                    </button>
+
+                    <button
+                    className="btn btn-danger"
+                    onClick={() => navigate("/equipo/crear")}
+                    >
+                    Nuevo Registro
+                    </button>
+                </div>
             </form>
             </div>
             <div className="m-3">
