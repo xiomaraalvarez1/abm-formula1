@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { get } from 'react-hook-form';
 
 //GET 
 const getContratos = async () => {
@@ -7,11 +8,26 @@ const getContratos = async () => {
     return resp.data;
   } catch (error) {
     console.error("Se produjo un error en el GET contrato", error);
-    return []; // 🔑 evita undefined
+    return []; 
   }
 };
 
 //GET POR FILTRO: por id 
+const getContratosFiltrados = async (filtro) => {
+
+  let url = `http://localhost:3001/contratos?`;
+
+  if (filtro) {
+
+    url += `equipo=${filtro}`;
+
+  }
+
+  const response = await axios.get(url);
+
+  return response.data;
+
+};
 const getContratoFiltrados = async (filtro) => {
     let url = `http://localhost:3001/contratos?`;
   
@@ -84,5 +100,5 @@ const deleteContrato = async (idContrato) => {
 
 
 export default {getContratos, getContratoFiltrados, postcontrato, 
-   putContrato, 
+   putContrato, getContratosFiltrados,
   deleteContrato, getContratolById}

@@ -59,7 +59,7 @@ export const ConsultaCircuito = () => {
                 
             <form onSubmit={handleSubmit(filterSubmit)} className="mb-3 filtro">
                 <div className="form-group">  
-                    <label className="form-label">Filtro:</label>
+                    <label className="form-label">Buscar Circuito:</label>
                     <input type="text" className="form-control" {...register('filtro', {
                         required: "Filtar por Nombre", 
                         validate: {

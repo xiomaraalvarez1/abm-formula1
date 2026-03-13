@@ -22,6 +22,9 @@ import { RegistroPiloto } from './components/piloto/registroPiloto.jsx';
 import { ConsultaContrato } from './components/contrato/contratoTable.jsx'; 
 import { RegistroContrato } from './components/contrato/registroContrato.jsx';
 import { ActualizarContrato } from './components/contrato/actualizarContrato.jsx';
+import { ConsultaEmpleado } from './components/empleado/empleadoTable.jsx';
+import { ActualizarEmpleado } from './components/empleado/actualizarEmpleado.jsx';
+import { RegistrarEmpleado } from './components/empleado/registroEmpleado.jsx';
 
 import './App.css';
 
@@ -60,6 +63,10 @@ function App() {
           <Route path='/contrato' element={<ConsultaContrato/>}/>
           <Route path='/contrato/crear' element={<RegistroContrato/>}/>
           <Route path='/contrato/editar' element={<ActualizarContrato/>}/>
+
+          <Route path='/empleado' element={<ConsultaEmpleado/>}/>
+          <Route path='/empleado/editar' element={<ActualizarEmpleado/>}/>
+          <Route path='/empleado/crear' element={<RegistrarEmpleado/>}/>
 
         </Routes>
       </BrowserRouter>

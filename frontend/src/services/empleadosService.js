@@ -1,10 +1,10 @@
 import axios from 'axios'
 
 //GET 
-const getEmpleados = () => {
+const getEmpleados = async () => {
     try{
-        const resp = axios.get(`http://localhost:3001/empleados`)
-        return resp.data 
+        const resp = await axios.get(`http://localhost:3001/empleados`)
+        return resp.data
     }
     catch(error){
         console.log('Se produjo un error en el GET empleados')
@@ -44,30 +44,37 @@ const postEmpleados = async (reg) => {
   };
 
 //ACTUALIZAR
-// const putEmpleados = async (empleados) => {
-//     try{
-//         console.log(empleados); // CAMBIARLO SEGUN EL NOMBRE QUE COLOQUEMOS CUANDO HAGAMOS EL COMPONENTE
-//         await axios.put(`http://localhost:3001/empleados/${empleados.idempleados...empleados..}`, empleados, {
-//         })
-//     }
-//     catch(error){
-//         console.log('Se produjo un error al ACTUALIZAR', error)
-//     }
-// }; 
+const getRoles = async () => {
+  const response = await axios.get("http://localhost:3001/roles")
+  return response.data
+}
+
+const putEmpleados = async (empleado) => {
+
+  await axios.put(
+    `http://localhost:3001/empleados/${empleado.idEmpleado}`,
+    empleado
+  )
+
+}
+
+const getEquipos = async () => {
+  const response = await axios.get("http://localhost:3001/equipo")
+  return response.data
+}
 
 //DELETE 
 const deleteEmpleados = async (idEmpleados) => {
     try{
-        const resp = await axios.get(`http://localhost:3001/empleados/${idEmpleados}`)
-        if (resp){
-        await axios.delete(`http://localhost:3001/empleados/${idEmpleados}`)}
+        await axios.delete(`http://localhost:3001/empleados/${idEmpleados}`)
     }
     catch(error){
         console.log('ERROR AL ELIMINAR LOS DATOS DEL empleados')
     }
-  };
+};
  
 
+
 export default {getEmpleados, getEmpleadosFiltrados, 
-  //putEmpleados,  
+  putEmpleados,  getRoles, getEquipos,
   deleteEmpleados, postEmpleados, getEmpleadosById}

@@ -1,0 +1,25 @@
+.cuerpo{
+    display: flex;
+    justify-content: center;
+    text-align: left;
+    height: 100%;
+}
+.contenedor{
+    width: 75%;
+    background-color: rgba(248, 249, 250, 0.7);
+}
+.filtro{
+    width: 80%;
+    margin: 15px;
+}
+.botonFiltro{
+    margin-top: 10px;
+}
+.contenedorFiltro{
+    display: flex;
+    justify-content: center;
+}
+.form-label{
+  color:rgb(255, 255, 255);
+  font-weight:600;
+}
